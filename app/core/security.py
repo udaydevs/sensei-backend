@@ -1,7 +1,6 @@
 """Authentication securities are defined here"""
-from typing import Annotated
 from datetime import datetime, timedelta, timezone
-from fastapi import Depends, HTTPException, Request
+from fastapi import HTTPException, Request
 from fastapi.security import OAuth2PasswordBearer
 from starlette import status
 from jose import jwt, JWTError
@@ -36,7 +35,6 @@ async def get_current_user(request : Request) -> dict:
     To get the current user on every request
     """
     token = request.cookies.get("access_token")
-    print(token)
     if token:
         token = token.split(" ")[1]
     else:raise HTTPException(
